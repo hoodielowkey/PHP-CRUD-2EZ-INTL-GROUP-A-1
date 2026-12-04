@@ -1,9 +1,10 @@
+
 <?php
-// DB connection
+// Database connection - GitHub Codespaces
 $host = "localhost";
-$user = "u917942772_admin"; // or your db user
-$password = "Robin12184"; // or your db password
-$database = "u917942772_smartsmile"; // your DB name
+$user = "smartsmile";
+$password = "your_password";
+$database = "u917942772_smartsmile";
 
 $conn = new mysqli($host, $user, $password, $database);
 
@@ -11,15 +12,13 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
+// Set character encoding
+$conn->set_charset("utf8mb4");
+
 // PHP timezone
 date_default_timezone_set('Asia/Manila');
 
 // MySQL session timezone
 $conn->query("SET time_zone = '+08:00'");
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
 
 ?>
