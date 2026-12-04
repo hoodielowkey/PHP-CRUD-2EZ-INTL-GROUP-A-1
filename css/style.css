@@ -1,0 +1,976 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* stack header, main, footer */
+    padding-bottom: 70px; /* same or slightly bigger than footer height */
+    
+}
+
+body > p {
+    color: white;
+}
+
+footer {
+    background: #00acc1;
+    color: #fff;
+    text-align: center;
+    position: relative;
+}
+
+.footer-marquee {
+    white-space: nowrap;
+    display: inline-block;
+    animation: scroll-left 15s linear infinite;
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* ---- Layout ---- */
+table {
+    padding-top: 10px;
+}
+th {
+    text-align: left;
+    padding-bottom: 5px;
+    padding-right: 20px;
+}
+
+td {
+    padding-right: 20px;
+}
+/* ---- Layout ---- */
+.main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 5%;
+    gap: 1rem;
+}
+
+.bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 5%;
+    gap: 1rem;
+}
+
+/* ---- Boxes ---- */
+.small-box {
+    flex: 0.3; /* smaller width compared to .half-box (which is 1) */
+    position: relative;
+    border: none;
+    border-radius: 8px;
+    padding: 30px 15px 15px;
+    background: none;
+    height: 100px;
+    
+    display: flex;
+    justify-content: center; /* horizontal centering */
+    align-items: center;     /* vertical centering (if you want) */
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    z-index: 10;
+}
+
+.tab-btn {
+    /* your button styles */
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    /* highlight active tab, e.g. */
+    background: #00acc1;
+    color: white;
+    border-bottom: 3px solid #fff; /* or whatever fits your design */
+}
+
+.tab-content {
+    /* default hidden except the first one */
+    display: none;
+}
+
+.tab-content.active,
+.tab-content[style*="block"] {  /* in case inline style is used */
+    display: block;
+}
+
+.half-box {
+    flex: 1;
+    border: 1px solid gray;
+    border-radius: 8px;
+    padding: 20px;
+    background: white;
+    height: auto;          /* auto resize */
+}
+
+/** ===== Simple Calendar (WHITE THEME) ===== **/
+.simple-calendar {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.slot-row {
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.slot-row:hover {
+    background: #e3f2fd !important;
+    transform: scale(1.02);
+}
+
+.slot-row .time-cell {
+    position: relative;
+}
+
+.slot-row .time-cell::after {
+    content: "SELECT";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.2em;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.slot-row:hover .time-cell span {
+    opacity: 0;
+}
+
+.slot-row:hover .time-cell::after {
+    opacity: 1;
+}
+
+/* Remove cell borders but keep table structure clean */
+#hourly-content td,
+#hourly-content th {
+    border: none !important;
+}
+
+.disabled-slot {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.disabled-slot:hover {
+    background: inherit !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.disabled-slot .time-cell::after {
+    content: "Already Booked" !important;
+    color: #dc3545 !important;
+}
+
+/* Header */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    color: #585e5a;
+}
+
+.calendar-header button {
+    background: #00acc1;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.calendar-header button:hover {
+    background: #0097a7;
+}
+
+/* Grid */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+/* Day cells */
+.calendar-day {
+    background: #ffffff;
+    color: #000;
+    padding: 8px;
+    min-height: 75px;
+    border: 1px solid #ddd;          /* ✅ visible border */
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, border 0.2s;
+}
+
+/* Hover */
+.calendar-day:hover {
+    background: #f1fbfd;
+    border-color: #00acc1;
+}
+
+/* Header cells */
+.calendar-day.header {
+    background: #f5f5f5;
+    font-weight: bold;
+    text-align: center;
+    cursor: default;
+}
+
+/* Date number */
+.calendar-day .date {
+    font-size: 14px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Patient count */
+.calendar-day .count {
+    font-size: 12px;
+    margin-top: 4px;
+    color: #00acc1;
+    font-weight: bold;
+}
+
+/* Load levels (LIGHT & CLINIC-FRIENDLY) */
+.low-load {
+    background: #e0f7fa;   /* light cyan */
+}
+
+.medium-load {
+    background: #fff3cd;   /* light yellow */
+}
+
+.high-load {
+    background: #f8d7da;   /* light red */
+}
+
+/* Selected day */
+.calendar-day.selected {
+    outline: 2px solid #00acc1;
+    outline-offset: -2px;
+    background: #e0f7fa;
+}
+
+/* Base Calendar Style */
+#calendar {
+    width: 100%;          /* full width of parent */
+    max-width: 100%;      /* remove 900px limit */
+    margin: 0;            /* no auto-centering margin */
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+/* ===== Calendar Load Levels (FIXED for FC v6) ===== */
+.fc-daygrid-day-frame.low-load {
+    background-color: rgba(0, 172, 193, 0.15);
+}
+.fc-daygrid-day-frame.medium-load {
+    background-color: rgba(255, 193, 7, 0.25);
+}
+.fc-daygrid-day-frame.high-load {
+    background-color: rgba(244, 67, 54, 0.25);
+}
+
+.fc-daygrid-day.high-load .fc-daygrid-day-number {
+    color: #ff5252;
+    font-weight: bold;
+}
+
+.fc-daygrid-day-frame {
+    border-radius: 6px;
+}
+
+.fc-daygrid-day.past-day {
+    background: #f0f0f0 !important;
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+
+/* Selected date */
+.fc-daygrid-day.selected-date {
+    outline: 2px solid #00acc1;
+    outline-offset: -2px;
+    background-color: rgba(0, 172, 193, 0.25);
+}
+
+.fc-daygrid-day.selected-date .fc-daygrid-day-number {
+    font-weight: bold;
+    color: #00acc1;
+}
+
+/* Selected date overrides */
+.fc-day.selected-date {
+    outline: 2px solid #00acc1;
+    outline-offset: -2px;
+}
+
+/* Count badge */
+.fc-count {
+    font-size: 0.75em;
+    font-weight: 600;
+}
+
+/* ===== Legend ===== */
+.calendar-legend {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+}
+
+.legend-low { background: rgba(0, 172, 193, 0.6); }
+.legend-medium { background: rgba(255, 193, 7, 0.8); }
+.legend-high { background: rgba(244, 67, 54, 0.8); }
+
+/* Highlight selected calendar ate */
+.fc-day.selected-date {
+    background-color: rgba(0, 172, 193, 0.25); /* matches your accent */
+    border-radius: 6px;
+}
+
+.fc-day.selected-date .fc-daygrid-day-number {
+    font-weight: bold;
+    color: #00acc1;
+}
+
+/* Calendar container */
+#calendar-section {
+    width: 100%;
+    min-height: 500px;
+}
+
+.fc-count {
+    display: block;
+    font-size: 0.7em;
+    color: #00acc1;
+    margin-top: 2px;
+}
+
+/* Notification Bell */
+.notification-bell {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.4em;
+    cursor: pointer;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4d4f;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7em;
+    min-width: 18px;
+    text-align: center;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: 320px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.notif-header {
+    padding: 0px 10px 0px 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    color: black;
+}
+
+.notif-item small {
+    color: gray;
+}
+
+.notif-item p {
+    font-size: 15px;
+}
+
+.notif-item.unread {
+    background: #79fcd3;
+    font-weight: 500;
+}
+
+.notif-footer {
+    padding: 10px;
+    text-align: center;
+    border-top: 1px solid #eee;
+}
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 768px) {
+    #calendar {
+        padding: 5px;                  /* tighter spacing */
+        border-radius: 8px;
+        box-shadow: none;              /* flatter mobile feel */
+    }
+
+    /* Make month title smaller */
+    .fc-toolbar-title {
+        font-size: 1.1rem !important;
+    }
+
+    /* Make toolbar buttons smaller */
+    .fc .fc-button {
+        padding: 3px 6px !important;
+        font-size: 0.75rem !important;
+    }
+    
+    /* Make day numbers smaller */
+    .fc-daygrid-day-number {
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Smartphones */
+@media (max-width: 412px) {
+
+    .main-content,
+    .bottom-content {
+        flex-direction: column;
+        align-items: stretch; /* full width */
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .login-container,
+    .left-box,
+    .bottom-box {
+        width: 100%;        /* ✅ full width */
+        min-width: unset;   /* ✅ remove forced width */
+    }
+
+    .left-box {
+        flex-direction: column;
+    }
+
+}
+
+/* Super small phones */
+@media (max-width: 480px) {
+    #calendar {
+        padding: 2px;
+    }
+
+    .fc-toolbar-title {
+        font-size: 1rem !important;
+    }
+
+    .fc .fc-button {
+        padding: 2px 4px !important;
+        font-size: 0.7rem !important;
+    }
+
+    .fc-daygrid-day-number {
+        font-size: 0.75rem !important;
+    }
+}
+
+
+/* Layout for the 3 inner boxes */
+.left-box {
+    position: relative;
+    background: #fff;
+    border: 1px solid gray;
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+    padding: 60px 20px 20px 20px; /* top padding for heading space */
+    overflow: hidden;
+
+    display: flex;               /* ✅ arrange box-1,2,3 side by side */
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;             /* responsive stacking on small screens */
+}
+
+/* ✅ Direct class selectors instead of attribute selectors */
+.box-1,
+.box-2,
+.box-3 {
+    flex: 1;
+    min-width: 200px;
+    background: none;
+    border-radius: 8px;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.login-container {
+    background: #FFF;
+    padding: 2.5rem;
+    border-radius: 12px;
+    max-width: 350px;
+    min-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    outline: 1px solid grey; /* width style color */
+}
+
+.bottom-box {
+    position: relative;   /* ✅ This keeps the heading inside */
+    background: #FFF;
+    padding: 60px 20px 20px 20px;
+    border-radius: 12px;
+    width: 100%;
+    min-width: 200px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    outline: 1px solid grey;
+    margin: auto;
+    overflow: hidden;
+    
+}
+
+/* Box Heading */
+.box-heading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #00acc1;       /* accent color */
+    color: white;
+    padding: 8px 15px;
+    font-weight: bold;
+    width: 200%;
+}
+
+.plain-heading {
+    font-size: 20px;
+    font-weight: bold;
+    color: #585e5a;
+    background: #FFF;
+    padding: 10px 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #ccc; /* optional */
+    margin-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.info-row label {
+    width: 150px;
+    font-weight: bold;
+}
+
+.info-row input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* ---- Inputs ---- */
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #00acc1;
+}
+
+.input-group { margin-bottom: 1rem; }
+label {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #585e5a;
+}
+
+input {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    background: #eeeee4;
+    color: black;
+}
+
+input:focus { outline: 2px solid #00acc1; }
+
+.btn {
+    display: block;
+    width: 150px;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 8px;
+    background: #00acc1;
+    color: #121212;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 1rem auto 0;
+    text-align: center;
+}
+.btn:hover { background: #00cde0; }
+.error {
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.view-all-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #0078ff;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.view-all-btn:hover {
+    background-color: #005ecb;
+}
+
+
+/** Navigation Buttons **/
+.nav-buttons {
+    display: inline-flex;    /* shrink-wraps to buttons */
+    outline: 1px solid grey; 
+    border-radius: 25px;
+    padding: 2px;
+    gap: 5px;                /* optional spacing */
+}
+
+.nav-buttons button {
+  background: #FFF;
+  font-family: inherit;
+  padding: 0.6em 1.3em;
+  font-size: 12px;
+  border: 1px solid black;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.nav-buttons button:hover {
+  transform: translate(-0.05em, -0.05em);
+  box-shadow: 0.15em 0.15em;
+}
+
+.nav-buttons button.active {
+    background: #00acc1;
+    color: white;
+    font-weight: bold;
+}
+
+/** 2 **/
+.nav-buttons-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 90%;
+}
+
+.nav-buttons-2 button {
+    background: none;
+    color: black;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease; /* smooth transition */
+}
+
+.nav-buttons-2 button:hover {
+    background: #8FABD4;   /* light teal background on hover */
+    color: #FFF;        /* slightly darker text on hover */
+    transform: translateY(-2px); /* subtle lift effect */
+}
+
+.nav-buttons-2 button.active {
+    background: #00acc1;
+    color: #FFF;
+}
+
+
+/* ---- Bottom Menu Footer ---- */
+/* ensure footer visible above page content and reserve space */
+.menu-footer { 
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: #FFF;
+    outline: 1px solid grey; /* width style color */
+}
+
+.menu-nav {
+    position: relative;      /* ← needed for absolute centering */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.menu-item {
+    flex: 1;
+    text-align: center;
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s;
+}
+
+.menu-item .icon {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+}
+
+.menu-item.active,
+.menu-item:hover {
+    color: #00acc1; /* your accent color */
+}
+
+/* quick-add: absolutely centered in the footer */
+.menu-item.quick-add {
+    flex: none;                       /* don't stretch */
+    position: absolute;               /* remove from flex flow */
+    left: 50%;                        /* center horizontally */
+    transform: translateX(-50%);      /* exact center */
+    bottom: 30px;                     /* lifts above the bar — adjust if needed */
+    width: 50px;                      /* size of the circle */
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #00acc1;
+    color: #fff;
+    font-size: 32px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    transition: transform 0.15s ease, background 0.15s ease;
+    z-index: 1001;                    /* sit above everything */
+}
+
+.menu-item.quick-add:hover {
+    background: #0097a7;
+}
+
+.menu-item.quick-add .plus {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+
+.long-box {
+    flex: 0.3;              /* keeps it narrower than .half-box */
+    background: #f9f9f9;    /* subtle background for contrast */
+    border: 1px solid #ccc; 
+    border-radius: 10px;
+    padding: 20px;
+    height: auto;            /* grow with content */
+    min-height: 150px;       /* optional: ensure some height */
+    max-height: 500px;       /* optional: scroll if too many slots */
+    overflow-y: auto;        /* allow vertical scrolling */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: block;          /* normal block layout */
+}
+
+.long-box h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #00acc1;
+    text-align: center;
+}
+
+.long-box ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.long-box ul li {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.long-box ul li:hover {
+    background: #e0f7fa;
+}
+
+
+/* ---- Long Box for Schedules ---- */
+#slot-details {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    min-height: 150px;
+    max-height: 400px;      /* optional: limit height if too many slots */
+    overflow-y: auto;        /* scroll if content exceeds height */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#slot-details h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #00acc1;
+    text-align: center;
+}
+
+#slot-details ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+#slot-details ul li {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+#slot-details ul li:hover {
+    background: #e0f7fa;
+    cursor: default;
+}
+
+/* Responsive small-box adjustments */
+@media (max-width: 768px) {
+    #slot-details {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+}
+
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .main-content,
+    .bottom-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+        gap: 0;
+        justify-content: flex-start;
+    }
+
+    .login-container {
+        order: 0;
+        width: 80%;
+        overflow-x: auto;
+    }
+
+    .left-box {
+        order: 1;
+        width: 80%;
+        overflow-x: auto;
+    }
+    
+    .bottom-box {
+        width: 80%;
+        margin: auto;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: stretch;   /* ✅ stretch children to equal height */
+        padding: 1rem 5%;
+        gap: 1rem;
+    }
+    
+    .bottom-content {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: stretch;   /* ✅ stretch children to equal height */
+        padding: 1rem 5%;
+        gap: 1rem;
+    }
+    
+    .left-box,
+    .login-container,
+    .bottom-box {
+        display: flex;          /* ✅ so content inside still flows */
+        flex-direction: column; /* keep inner content vertical */
+        flex: 1;                /* both grow/shrink evenly */
+        max-height: 250px;
+    }
+
+}

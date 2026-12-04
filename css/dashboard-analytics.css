@@ -1,0 +1,173 @@
+/* =========================================================
+   DASHBOARD ANALYTICS
+   ========================================================= */
+
+.dashboard-analytics {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 50px;
+}
+
+
+/* Cards */
+.procedure-chart-card,
+.patient-overview-card {
+    background: inherit;
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+    height: 200px;
+    box-sizing: border-box;
+}
+
+
+/* Header */
+
+.analytics-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.analytics-card-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.analytics-card-header span {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+
+/* =========================================================
+   PROCEDURE CHART
+   ========================================================= */
+
+.procedure-chart-container {
+    position: relative;
+    width: 100%;
+    height: 145px;
+}
+
+
+/* =========================================================
+   PATIENT OVERVIEW
+   ========================================================= */
+
+.patient-overview-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    height: 145px;
+}
+
+
+/* Doughnut */
+
+.patient-doughnut-container {
+    position: relative;
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+}
+
+.patient-chart-center {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+
+    pointer-events: none;
+}
+
+.patient-chart-center strong {
+    font-size: 22px;
+}
+
+.patient-chart-center span {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+
+/* Patient statistics */
+
+.patient-stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.patient-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.patient-stat-icon {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.patient-stat-icon.new {
+    background: rgba(154, 216, 114, 0.15);
+    color: #9AD872;
+}
+
+.patient-stat-icon.returning {
+    background: rgba(13, 110, 253, 0.15);
+    color: #0d6efd;
+}
+
+.patient-stat span {
+    display: block;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.patient-stat strong {
+    display: block;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-analytics {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .patient-overview-content {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+}
